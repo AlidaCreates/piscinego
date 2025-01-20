@@ -9,16 +9,21 @@ if [[ -z "$HERO_ID" ]]; then
   exit 1
 fi
 
-# Fetch the JSON data using curl with error handling
-response=$(curl -s "$URL" -o /dev/null -w "%{http_code}" 2>&1)
+# Fetch the JSON data using curl
+response=$(curl -s -w "%{http_code}" -o temp.json "$URL")
 
+# Check the HTTP status code
 if [[ "$response" -ne 200 ]]; then
   echo "Error: Failed to fetch data from $URL. HTTP status code: $response"
+  rm -f temp.json
   exit 1
 fi
 
 # Use jq to filter and extract the relatives
-relatives=$(curl -s "$URL" | jq -r ".[] | select(.id == \"$HERO_ID\") | .relatives")
+relatives=$(jq -r ".[] | select(.id == \"$HERO_ID\") | .relatives" temp.json)
+
+# Cleanup temporary file
+rm -f temp.json
 
 # Check if relatives were found
 if [[ -z "$relatives" ]]; then
