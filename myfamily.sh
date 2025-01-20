@@ -27,8 +27,8 @@ rm -f temp.json
 
 # Check if relatives were found
 if [[ -z "$relatives" ]]; then
-  echo "No relatives found for hero with ID: $HERO_ID"
-else
   echo "Relatives for hero with ID $HERO_ID:"
   echo "$relatives"
+else
+  echo "No relatives found for hero with ID: $HERO_ID"
 fi
