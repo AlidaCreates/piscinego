@@ -1,1 +1,2 @@
-ls -l | awk '$9 !~ /^\./ && $9 != ".." {print $9 ($9 ~ "/" ? "" : "/"),}' | sort -r -k 6 | cut -d' ' -f9
+
+ls -ltu --ignore='.*' | --group-directories-first  |awk 'NR>1 {print $9 }' |sed 's/\(.*\)/\1/' tr 'n' ',' |sed 's/,$//'
