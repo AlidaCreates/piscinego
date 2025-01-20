@@ -1,6 +1,3 @@
-#!/bin/bash
-# List files and directories, ignoring hidden ones and "." and "..",
-# separate results with commas, order by ascending access time, and
-# append "/" to directories.
+
 
 ls -ltu --ignore='.*' --time=atime --format=single-column | grep -v '^\.\/\.\.$' | awk '{print $1}' | sed 's/$/,/' | tr -d '\n'
