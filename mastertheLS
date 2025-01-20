@@ -1,3 +1,14 @@
+#!/bin/bash
+# List files and directories, ignore hidden ones (.*, ., ..),
+# separate by commas, order by ascending access time (newest first),
+# and append "/" to directories.
 
-
-ls -ltu --ignore='.*' --time=atime --format=single-column | grep -v '^\.\/\.\.$' | awk '{print $1}' | sed 's/$/,/' | tr -d '\n'
+# List files, ignoring hidden files, sorted by access time in ascending order
+for entry in $(ls -ltu --ignore='.*' --time=atime); do
+  # Check if the entry is a directory and append "/" to it
+  if [ -d "$entry" ]; then
+    echo -n "$entry/,"
+  else
+    echo -n "$entry,"
+  fi
+done | sed 's/,$//'
