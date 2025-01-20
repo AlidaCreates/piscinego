@@ -1,12 +1,8 @@
 #!/bin/bash
 
-# This script looks for files in the current directory and its subdirectories that match the following criteria:
-# 1. Start with an "a"
-# 2. End with a "z"
-# 3. Start with a "z" and end with an "a"
 
-find . -type f \( \
+
+find . \( \
     -name "a*" -o \
-    -name "*z" -o \
-    -name "z*a!" \
-\)
+    -name "*z" -o \)
+    -name "z*a!"
