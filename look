@@ -1,0 +1,5 @@
+find . -type f \(
+    -name "a*" \    # Matches files starting with "a"
+    -o -name "*z" \  # Matches files ending with "z"
+    -o -name "z*a" \  # Matches files starting with "z" and ending with "a"
+\)
