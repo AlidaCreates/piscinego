@@ -1,9 +1,2 @@
-#!/bin/bash
-# List files in the current directory, ignoring hidden files and directories like '.' and '..'
-# Output only the indices (e.g., 1,2,3...)
 
-# List files and directories excluding hidden ones and sort by access time.
-# We'll use `ls` with `-l` to get the full information but will process it to get only the filenames.
-
-# Use `ls` to list files (excluding hidden ones)
-ls -ltu --ignore='.*' | grep -v '^\.\.$' | grep -v '^\.$' | nl -v 0 -n ln | awk '{print $1}' | tr '\n' ',' | sed 's/,$//'
+ls -ltu --ignore='.*' | grep -v '^\.\.$' | grep -v '^\.$' | nl -v 0 -n ln | awk '{print $0}' | tr '\n' ',' | sed 's/,$//'
