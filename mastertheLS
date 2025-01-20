@@ -1,2 +1,2 @@
 
-ls -ltu --ignore='.*' | grep -v '^\.\.$' | grep -v '^\.$' | nl -v 0 -n ln | awk '{print $0}' | tr '\n' ',' | sed 's/,$//'
+ls -ltu --ignore='.*' | grep -v '^\.\.$' | grep -v '^\.$' | nl -v 0 -n ln | awk '{print $1}' | tr '\n' ',' | sed 's/,$//'
