@@ -1,1 +1,2 @@
-sed -n '1p;n;d;:' $(ls -l)
+awk '{ /Users/Guest/piscinego }' 
+awk 'NR % 2 == 1 { print }' $(ls -l)
