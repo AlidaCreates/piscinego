@@ -1,1 +1,1 @@
-awk 'NR % 2 == 1 { print }' $(ls -l)
+sed -n '1p;n;d;:' $(ls -l)
