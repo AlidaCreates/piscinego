@@ -1,1 +1,1 @@
-find . -name "*.sh" | sort -r | cut -d '.' -f 1
+find . -type f -name "*.sh" -exec basename{} .sh \; | sort -r | 
