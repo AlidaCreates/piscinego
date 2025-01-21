@@ -1,1 +1,1 @@
-find . -type f -name "*.sh" | sort -r | sed 's|^./||; s/\.sh$//'
+find . -name "*.sh" | sort -r | cut -d '.' -f 1
