@@ -1,21 +1,21 @@
 #!/bin/bash
 
-# Check if HERO_ID is set
+# Ensure HERO_ID is set
 if [ -z "$HERO_ID" ]; then
-  echo "HERO_ID is not set. Please set it using 'export HERO_ID=<id>'."
+  echo "Error: HERO_ID is not set."
+  echo "Usage: export HERO_ID=<id>"
   exit 1
 fi
 
-# Fetch the JSON data
-JSON_URL="https://01.tomorrow-school.ai/assets/superhero/all.json"
-DATA=$(curl -s "$JSON_URL")
+# Superhero data URL
+URL="https://01.tomorrow-school.ai/assets/superhero/all.json"
 
-# Extract the superhero's relatives
-RELATIVES=$(echo "$DATA" | jq -r --arg id "$HERO_ID" '.[] | select(.id == ($id | tonumber)) | .connections.relatives')
+# Fetch superhero data and extract family info
+family=$(curl -s "$URL" | jq -r --arg id "$HERO_ID" '.[] | select(.id == ($id | tonumber)) | .connections["relatives"]')
 
-# Check if relatives were found
-if [ -z "$RELATIVES" ]; then
-  echo "No relatives found for HERO_ID=$HERO_ID."
+# Check if family info exists
+if [ -z "$family" ]; then
+  echo "No family information found for HERO_ID=$HERO_ID."
 else
-  echo "$RELATIVES"
+  echo "$family"
 fi
