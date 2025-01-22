@@ -11,13 +11,13 @@ func PrintNbr(n int) {
 		z01.PrintRune('0')
 		return
 	}
-	var result string
+	var digits []rune
 	for n > 0 {
 		digit := rune(n%10 + '0')
-		result = string(digit) + result
+		digits = append(digits, digit)
 		n /= 10
 	}
-	for _, digit := range result {
+	for _, digit := range digits {
 		z01.PrintRune(digit)
 	}
 }
