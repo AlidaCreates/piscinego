@@ -1,0 +1,7 @@
+echo "Annabel Church"
+echo "Interview number: 699607"
+echo "Main suspect's car: Blue Honda"
+echo "Other suspects not arrested:"
+echo "Joe Germuska"
+echo "Hellen Maher"
+echo "Erika Owens"
