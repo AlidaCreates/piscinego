@@ -1,7 +1,10 @@
 package main
 
-import "https://github.com/01-edu/z01"
+import "github.com/01-edu/z01"
 
 func main(){
-z01.PrintRune('0123456789')
+	for i := '0'; i <= '9'; i++ {
+		z01.PrintRune(i)
+	}
+	z01.PrintRune('\n')
 }
