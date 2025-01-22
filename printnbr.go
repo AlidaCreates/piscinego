@@ -17,7 +17,7 @@ func PrintNbr(n int) {
 		result = string(digit) + result
 		n /= 10
 	}
-	for _, digit := range digits {
+	for _, digit := range result {
 		z01.PrintRune(digit)
 	}
 }
