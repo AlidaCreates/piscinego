@@ -1,9 +1,12 @@
 package main
 
 import (
-	"os"
+        "fmt"
+        "sort"
 )
 
 func main() {
-	os.Stdout.Write([]byte("0123456789\n"))
+        example := []int{0,1,2,3,4,5,6,7,8,9}
+        sort.Sort(sort.Reverse(sort.IntSlice(example)))
+        fmt.Println(example)
 }
