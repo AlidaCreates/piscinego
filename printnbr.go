@@ -18,12 +18,14 @@ func PrintNbr(n int) {
 	}
 	printDigits(n)
 }
+
 func printMinInt() {
 	digits := "9223372036854775808"
 	for _, ch := range digits {
 		z01.PrintRune(ch)
 	}
 }
+
 func printDigits(n int) {
 	var digits []rune
 	for n > 0 {
