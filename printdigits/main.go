@@ -1,11 +1,12 @@
-package piscine
-
+package main
 import "github.com/01-edu/z01"
 
-func IsNegative(nb int) {
-	if nb < 0 {
-		z01.Println("T") // Print 'T' if the number is negative
-	} else {
-		z01.Println("F") // Print 'F' if the number is zero or positive
+func main() {
+	list := []rune {'0','1','2','3','4','5','6','7','8','9'}
+	list := []rune{'0', '1', '2', '3', '4', '5', '6', '7', '8', '9'}
+	for i := 0; i < 10; i++ {
+		z01.PrintRune(list[i])
 	}
+	z01.PrintRune('\n')
 }
+
