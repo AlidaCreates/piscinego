@@ -11,12 +11,16 @@ func PrintComb2() {
 					startL = j + 1
 				}
 				for l := startL; l <= '9'; l++ {
+					// Print first pair
 					z01.PrintRune(i)
 					z01.PrintRune(j)
 					z01.PrintRune(' ')
+					// Print second pair
 					z01.PrintRune(k)
 					z01.PrintRune(l)
-					if !(i == '9' && j == '9' && k == '8' && l == '9') {
+
+					// Check if it's the last valid combination
+					if !(i == '9' && j == '8' && k == '9' && l == '9') {
 						z01.PrintRune(',')
 						z01.PrintRune(' ')
 					}
@@ -24,6 +28,5 @@ func PrintComb2() {
 			}
 		}
 	}
-	z01.PrintRune(',')
 	z01.PrintRune('\n')
 }
