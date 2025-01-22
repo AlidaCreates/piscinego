@@ -1,11 +1,11 @@
 package piscine
 
-import "fmt"
+import "github.com/01-edu/z01"
 
 func IsNegative(nb int) {
 	if nb < 0 {
-		fmt.Println("T") // Print 'T' if the number is negative
+		z01.Println("T") // Print 'T' if the number is negative
 	} else {
-		fmt.Println("F") // Print 'F' if the number is zero or positive
+		z01.Println("F") // Print 'F' if the number is zero or positive
 	}
 }
