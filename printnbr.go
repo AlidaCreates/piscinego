@@ -9,7 +9,7 @@ import (
 func PrintNbr(n int) {
 	if n < 0 {
 		z01.PrintRune('-')
-		n = -n 
+		n = -n
 	}
 	if n == 0 {
 		z01.PrintRune('0')
