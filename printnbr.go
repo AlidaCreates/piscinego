@@ -1,9 +1,9 @@
 package mypackage
 
 import (
-	"github.com/01-edu/z01"
-
 	"math/big"
+
+	"github.com/01-edu/z01"
 )
 
 func PrintNbrBig(n *big.Int) {
