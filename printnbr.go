@@ -16,7 +16,7 @@ func PrintNbr(n int) {
 		return
 	}
 	var digits []rune
-    for n > 0 {
+	for n > 0 {
 		digit := rune(n % 10 + '0')
 		digits = append(digits, digit)
 		n /= 10
@@ -28,7 +28,7 @@ func PrintNbr(n int) {
 
 func main() {
 	PrintNbr(-123)
-    PrintNbr(0)
-    PrintNbr(123)
-    z01.PrintRune('\n')
+	PrintNbr(0)
+	PrintNbr(123)
+	z01.PrintRune('\n')
 }
