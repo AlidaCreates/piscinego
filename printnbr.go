@@ -1,4 +1,4 @@
-package piscine
+package mypackage
 
 import "github.com/01-edu/z01"
 
