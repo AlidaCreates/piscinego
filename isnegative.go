@@ -8,4 +8,5 @@ func IsNegative(nb int) {
 	} else {
 		z01.Println("F") // Print 'F' if the number is zero or positive
 	}
+	z01.PrintRune('\n')
 }
