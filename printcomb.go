@@ -17,7 +17,3 @@ func PrintComb() {
 	}
 	z01.PrintRune()
 }
-
-func main() {
-	PrintComb()
-}
