@@ -1,9 +1,9 @@
-export INTERVIEW_NUMBER=$(grep -oP 'SEE INTERVIEW #\K\d+' mystery/interviwes)
+interview=$(head -n "179" "streets/Buckingham_Place" | tail -n -1)
+read -a array <<< "$interview"
+export INTERVIEW_NUMBER=$(echo "${array[2]#?}")
 
+interview=$(cat "interviews/interview-${MAIN_SUSPECT}")
+interview=$(cat "interviews/interview-${INTERVIEW_NUMBER}")
 echo "$INTERVIEW_NUMBER"
-
-echo "The content of the interview #$INTERVIEW_NUMBER:"
-cat "mystery/interviwes/interview-$INTERVIEW_NUMBER"
-
-export MAIN_SUSPECT="Dartey Henv"
-echo "The main suspect is: $MAIN_SUSPECT"
+echo "$interview"
+echo "$MAIN_SUSPECT"
