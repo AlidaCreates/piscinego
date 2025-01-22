@@ -1,9 +1,9 @@
 package mypackage
 
 import (
-        "fmt"
-        
-        "github.com/01-edu/z01"
+	"fmt"
+	
+	"github.com/01-edu/z01"
 )
 
 func PrintNbr(n int) {
@@ -17,7 +17,7 @@ func PrintNbr(n int) {
 	}
 	var digits []rune
 	for n > 0 {
-		digit := rune(n % 10 + '0')
+		digit := rune(n%10 + '0')
 		digits = append(digits, digit)
 		n /= 10
 	}
