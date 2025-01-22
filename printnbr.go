@@ -1,10 +1,6 @@
 package mypackage
 
-import (
-	"math/big"
-
-	"github.com/01-edu/z01"
-)
+import "github.com/01-edu/z01"
 
 func PrintNbrBig(n *big.Int) {
 	if n.Cmp(big.NewInt(0)) == 0 {
