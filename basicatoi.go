@@ -1,4 +1,4 @@
-package piscine
+package mypackage
 
 func BasicAtoi(s string) int {
 	result := 0
