@@ -21,7 +21,7 @@ func Atoi(s string) int {
 		i++
 	}
 
-	if i == 0 || (i == 1 && (s[0] == '-' || s[0] == '+')) {
+	if i < len(s) {
 		return 0
 	}
 
