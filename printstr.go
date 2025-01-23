@@ -1,9 +1,9 @@
 package mypackage
 
-import "fmt"
+import "github.com/01-edu/z01"
 
 func PrintStr(s string) {
 	for _, char := range s {
-		fmt.Print(string(char))
+		z01.PrintRune(char)
 	}
 }
