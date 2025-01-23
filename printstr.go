@@ -3,7 +3,7 @@ package mypackage
 import "fmt"
 
 func PrintStr(s string) {
-    for _, char := range s {
-        fmt.Print(string(char))
-    }
+	for _, char := range s {
+		fmt.Print(string(char))
+	}
 }
