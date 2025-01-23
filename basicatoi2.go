@@ -1,4 +1,4 @@
-ackage mypackage
+package mypackage
 
 func BasicAtoi2(s string) int {
 	result := 0
