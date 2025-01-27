@@ -39,4 +39,3 @@ func PrintVertical(x, y int) {
 		z01.PrintRune('\n')
 	}
 }
-å
