@@ -1,4 +1,4 @@
-package piscine
+package mypackage
 
 func RecursivePower(nb int, power int) int {
 	// If the power is negative, return 0
