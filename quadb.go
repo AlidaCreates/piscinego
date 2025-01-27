@@ -3,22 +3,23 @@ package piscine
 import "github.com/01-edu/z01"
 
 func main() {
-	piscine.QuadC(5,3)
+	piscine.QuadB(5,3)
 }
 
-func QuadC(x, y int) {
+func QuadB(x, y int) {
 	if x != 0 && y != 0 {
-		PrintHorizontal(x,'A','A','B')
+		PrintHorizontal(x,'/','\','*')
 		if y > 1 {
 		    if y > 2{
-		        for i := 1; i < y-1; i++{
-		         	PrintHorizontal(x,'B','B',' ')
+				for i := 1; i < y-1; i++{
+		         	PrintHorizontal(x,'*','*',' ')
 		        }
 		    }
-			PrintHorizontal(x,'C','C','B')
+			PrintHorizontal(x,'\','/','*')
 		}
 	}
 }
+
 func PrintHorizontal(x int,cornerFirst, cornerSecond,midle rune) {
 	for i := 0; i < x; i++ {
 		if i == 0  {
