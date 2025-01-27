@@ -1,6 +1,9 @@
 package mypackage
 
-import "github.com/01-edu/z01"
+import (
+	"fmt"
+	"piscine"
+)
 
 func IterativeFactorial(nb int) int {
 	// If the number is negative or exceeds 20 (to avoid overflow), return 0
