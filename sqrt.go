@@ -11,4 +11,5 @@ func Sqrt(nb int) int {
 		}
 		i++
 	}
+	return 0
 }
