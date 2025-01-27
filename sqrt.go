@@ -5,10 +5,11 @@ func Sqrt(nb int) int {
         return 0
     }
     if nb == 1 {
-		return 1
-	}
+        return 1
+    }
     i := 0
-    for i <= nb {
+   
+    for i * i <= nb {
         if i * i == nb {
             return i
         }
