@@ -8,5 +8,5 @@ func Fibonacci(index int) int {
 		return 0
 	}
 	index = index + RecursiveFactorial(index-1)
-    return index
+	return index
 }
