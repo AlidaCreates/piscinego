@@ -8,7 +8,6 @@ func Sqrt(nb int) int {
         return 1
     }
     i := 0
-   
     for i * i <= nb {
         if i * i == nb {
             return i
