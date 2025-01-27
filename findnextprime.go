@@ -8,6 +8,6 @@ func FindNextPrime(nb int) int {
 		if nb%i == 0 {
 			return FindNextPrime(nb + 1)
 		}
-	}  
+	}
 	return nb
 }
