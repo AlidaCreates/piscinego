@@ -2,12 +2,6 @@ package main
 
 import "github.com/01-edu/z01"
 
-// func main() {
-// 	QuadE(5, 3)
-// 	QuadE(5, 1)
-// 	QuadE(1, 1)
-// 	QuadE(1, 5)
-// }
 func QuadE(x, y int) {
 	if x <= 0 || y <= 0 {
 		return
@@ -15,7 +9,7 @@ func QuadE(x, y int) {
 	PrintHorizontalE(x, 'A', 'C', 'B')
 	if y > 1 {
 		if y > 2 {
-			for i := 1; i < y-1; i++ {
+			for i := 1; i < y - 1; i++ {
 				PrintHorizontalE(x, 'B', 'B', ' ')
 			}
 		}
