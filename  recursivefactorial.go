@@ -1,4 +1,4 @@
-package piscine
+package mypackage
 
 func RecursiveFactorial(nb int) int {
 	// Return 0 if nb is negative or larger than 20 (to prevent overflow)
