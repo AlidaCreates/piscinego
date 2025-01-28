@@ -1,7 +1,13 @@
 package mypackage
 
-import "strings"
-
 func ToUpper(s string) string {
-	return strings.ToUpper(s)
+	result := ""
+	for _, char := range s {
+		if char >= 'a' && char <= 'z' {
+			result += string(char - 'a' + 'A')
+		} else {
+			result += string(char)
+		}
+	}
+	return result
 }
