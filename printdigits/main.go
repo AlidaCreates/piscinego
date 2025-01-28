@@ -6,7 +6,5 @@ import (
 )
 
 func main() {
-	fmt.Println(mypackage.Index("Hello!", "l"))
-	fmt.Println(mypackage.Index("Salut!", "alu"))
-	fmt.Println(mypackage.Index("Ola!", "hOl"))
+	fmt.Println(mypackage.Concat("Hello!", " How are you?"))
 }
