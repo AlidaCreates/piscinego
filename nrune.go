@@ -1,5 +1,11 @@
 package mypackage
 
 func NRune(s string, n int) rune {
-	return rune(s[n+1])
+	runes := []rune(s)
+
+	if n < 0 || n >= len(runes) {
+		return 0
+	}
+
+	return runes[n]
 }
