@@ -8,5 +8,4 @@ import (
 func main() {
 	fmt.Println(mypackage.IsUpper("HELLO"))
 	fmt.Println(mypackage.IsUpper("HELLO!"))
-
 }
