@@ -6,6 +6,6 @@ import (
 )
 
 func main() {
-	fmt.Println(mypackage.IsUpper("HELLO"))
-	fmt.Println(mypackage.IsUpper("HELLO!"))
+	fmt.Println(mypackage.IsUpper("hello"))
+	fmt.Println(mypackage.IsUpper("hello!"))
 }
