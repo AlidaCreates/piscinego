@@ -6,5 +6,5 @@ import (
 )
 
 func main() {
-	fmt.Println(mypackage.ToUpper("Hello! How are you?"))
+	fmt.Println(mypackage.ToLower("Hello! How are you?"))
 }
