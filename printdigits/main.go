@@ -2,7 +2,7 @@ package main
 
 import (
 	"mypackage"
-	
+
 	"github.com/01-edu/z01"
 )
 
