@@ -1,35 +1,21 @@
 package mypackage
 
 func TrimAtoi(s string) int {
-	var result int
-	sign := 1
-	foundDigit := false
+	result := 0
+	sign := 1 
+	start := false
 
-	for i := 0; i < len(s); i++ {
-		if s[i] == '-' {
+	for _, char := range s {
+		if char == '-' && !start {
 			sign = -1
-			foundDigit = true
-			break
-		}
-		if s[i] == '+' {
-			foundDigit = true
-			break
-		}
-		if s[i] >= '0' && s[i] <= '9' {
-			foundDigit = true
-			break
-		}
-	}
-
-	for i := 0; i < len(s); i++ {
-		if !foundDigit && !(s[i] >= '0' && s[i] <= '9') {
+			start = true
 			continue
 		}
-		if s[i] >= '0' && s[i] <= '9' {
-			result = result*10 + int(s[i]-'0')
-		} else {
-			break
+		if char >= '0' && char <= '9' {
+			start = true
+			result = result*10 + int(char-'0')
 		}
 	}
-	return sign * result
+
+	return result * sign
 }
