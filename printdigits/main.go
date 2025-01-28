@@ -6,5 +6,7 @@ import (
 )
 
 func main() {
-	fmt.Println(mypackage.Concat("Hello!", " How are you?"))
+	fmt.Println(mypackage.IsUpper("HELLO"))
+	fmt.Println(mypackage.IsUpper("HELLO!"))
+
 }
