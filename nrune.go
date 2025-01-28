@@ -1,5 +1,5 @@
 package mypackage
 
 func NRune(s string, n int) rune {
-	return rune(s[n])
+	return rune(s[n+1])
 }
