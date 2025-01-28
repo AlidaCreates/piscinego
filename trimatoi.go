@@ -10,7 +10,7 @@ func TrimAtoi(s string) int {
 			sign = -1
 			foundDigit = true
 			break
-		} 
+		}
 		if s[i] == '+' {
 			foundDigit = true
 			break
@@ -26,7 +26,7 @@ func TrimAtoi(s string) int {
 			continue
 		}
 		if s[i] >= '0' && s[i] <= '9' {
-			result = result * 10 + int(s[i]-'0')
+			result = result*10 + int(s[i]-'0')
 		} else {
 			break
 		}
