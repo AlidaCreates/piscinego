@@ -2,7 +2,7 @@ package mypackage
 
 func TrimAtoi(s string) int {
 	result := 0
-	sign := 1 
+	sign := 1
 	start := false
 
 	for _, char := range s {
