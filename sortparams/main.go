@@ -2,7 +2,6 @@ package main
 
 import (
 	"os"
-	"sort"
 
 	"github.com/01-edu/z01"
 )
@@ -11,8 +10,16 @@ func main() {
 	// Collect the command-line arguments excluding the program name
 	args := os.Args[1:]
 
-	// Sort the arguments in ASCII order
-	sort.Strings(args)
+	// Bubble Sort the arguments based on ASCII order
+	for i := 0; i < len(args)-1; i++ {
+		for j := 0; j < len(args)-i-1; j++ {
+			// Compare two consecutive arguments
+			if args[j] > args[j+1] {
+				// Swap them if they are in the wrong order
+				args[j], args[j+1] = args[j+1], args[j]
+			}
+		}
+	}
 
 	// Print each argument in sorted order
 	for _, arg := range args {
