@@ -1,11 +1,19 @@
 package main
 
 import (
-	"fmt"
 	"mypackage"
+	"github.com/01-edu/z01"
 )
 
 func main() {
-	elems := []string{"Hello!", " How", " are", " you?"}
-	fmt.Println(mypackage.BasicJoin(elems))
+	mypackage.PrintNbrBase(125, "0123456789")
+	z01.PrintRune('\n')
+	mypackage.PrintNbrBase(-125, "01")
+	z01.PrintRune('\n')
+	mypackage.PrintNbrBase(125, "0123456789ABCDEF")
+	z01.PrintRune('\n')
+	mypackage.PrintNbrBase(-125, "choumi")
+	z01.PrintRune('\n')
+	mypackage.PrintNbrBase(125, "aa")
+	z01.PrintRune('\n')
 }
