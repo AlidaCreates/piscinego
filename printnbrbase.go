@@ -53,3 +53,8 @@ func printStr(s string) {
 		z01.PrintRune(r)
 	}
 }
+//PrintNbrBase(-9223372036854775808, "0123456789") prints:
+//"-"
+//instead of:
+//"-9223372036854775808"
+//exit status 1
