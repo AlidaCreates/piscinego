@@ -1,13 +1,14 @@
 package main
 
 import (
-	"fmt"
+	"github.com/01-edu/z01"
 	"os"
-	"path/filepath"
 )
 
 func main() {
-	// Extract the program name from the full path
-	programName := filepath.Base(os.Args[0])
-	fmt.Println(programName)
+	programName := os.Args[0]
+	for i := 0; i < len(programName); i++ {
+		z01.PrintRune(rune(programName[i]))
+	}
+	z01.PrintRune('\n') // To add a newline after the program name
 }
