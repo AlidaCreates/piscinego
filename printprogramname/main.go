@@ -8,22 +8,8 @@ import (
 
 func main() {
 	programName := os.Args[0]
-	lastSlash := -1
-
-	for i := len(programName) - 1; i >= 0; i-- {
-		if programName[i] == '/' {
-			lastSlash = i
-			break
-		}
+	for _, char := range programName {
+		z01.PrintRune(char)
 	}
-
-	if lastSlash != -1 {
-		programName = programName[lastSlash+1:]
-	}
-
-	for i := 0; i < len(programName); i++ {
-		z01.PrintRune(rune(programName[i]))
-	}
-
-	z01.PrintRune('\n')
+	z01.PrintRune('\n') // Print a newline after the program name
 }
