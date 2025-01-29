@@ -13,23 +13,26 @@ func PrintNbrBase(nbr int, base string) {
 		return
 	}
 
-	sign := ""
 	if nbr < 0 {
-		sign = "-"
-		nbr = -nbr
-	}
-
-	res := ""
-	baseLen := len(base)
-	for nbr > 0 {
-		res = string(base[nbr%baseLen]) + res
-		nbr /= baseLen
-	}
-
-	if sign != "" {
 		z01.PrintRune('-')
 	}
-	printStr(res)
+
+	num := nbr
+	if nbr < 0 {
+		num = -num
+	}
+
+	var result []rune
+	baseLen := len(base)
+
+	for num > 0 {
+		result = append([]rune{rune(base[num%baseLen])}, result...)
+		num /= baseLen
+	}
+
+	for _, r := range result {
+		z01.PrintRune(r)
+	}
 }
 
 func isValidBase(base string) bool {
@@ -37,12 +40,12 @@ func isValidBase(base string) bool {
 		return false
 	}
 
-	charMap := make(map[rune]bool)
-	for _, char := range base {
-		if char == '+' || char == '-' || charMap[char] {
+	seen := make(map[rune]bool)
+	for _, r := range base {
+		if r == '+' || r == '-' || seen[r] {
 			return false
 		}
-		charMap[char] = true
+		seen[r] = true
 	}
 
 	return true
