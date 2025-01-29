@@ -24,6 +24,13 @@ func main() {
 	// Check if the first argument is --upper
 	upperFlag := false
 	args := os.Args[1:]
+
+	// If no arguments are passed, print nothing and exit
+	if len(args) == 0 {
+		return
+	}
+
+	// Check if the first argument is --upper
 	if len(args) > 0 && args[0] == "--upper" {
 		upperFlag = true
 		args = args[1:] // Remove the --upper flag from arguments
