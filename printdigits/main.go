@@ -6,5 +6,5 @@ import (
 )
 
 func main() {
-	fmt.Println(mypackage.AppendRange(5, 10))
+	fmt.Println(mypackage.RecursiveFactorial(4))
 }
