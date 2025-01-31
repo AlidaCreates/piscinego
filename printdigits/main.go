@@ -1,10 +1,10 @@
 package main
 
 import (
-	"fmt"
 	"mypackage"
 )
 
 func main() {
-	fmt.Println(mypackage.RecursiveFactorial(4))
+	a := mypackage.SplitWhiteSpaces("Hello how are you?")
+	mypackage.PrintWordsTables(a)
 }
