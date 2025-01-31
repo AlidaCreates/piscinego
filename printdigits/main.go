@@ -1,10 +1,11 @@
 package main
 
 import (
+	"fmt"
 	"mypackage"
 )
 
 func main() {
-	a := mypackage.SplitWhiteSpaces("Hello how are you?")
-	mypackage.PrintWordsTables(a)
+	s := "HelloHAhowHAareHAyou?"
+	fmt.Printf("%#v\n", mypackage.Split(s, "HA"))
 }
