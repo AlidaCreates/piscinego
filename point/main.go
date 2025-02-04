@@ -14,47 +14,41 @@ func setPoint(ptr *point) {
 	ptr.y = 21
 }
 
-// Function to print an integer
-func printNbr(n int) {
-	if n == 0 {
-		z01.PrintRune('0')
-		return
-	}
-
-	if n < 0 {
-		z01.PrintRune('-')
-		n = -n
-	}
-
-	var digits []rune
-	for n > 0 {
-		digits = append([]rune{rune(n%10) + '0'}, digits...)
-		n /= 10
-	}
-
-	for _, d := range digits {
-		z01.PrintRune(d)
-	}
-}
-
-// Function to print a string
-func printStr(s string) {
-	for _, r := range s {
-		z01.PrintRune(r)
-	}
-}
-
-// Main function
 func main() {
 	points := &point{}
 
-	// Modify the values of the point
 	setPoint(points)
-
-	// Print the values in the required format
-	printStr("x = ")
-	printNbr(points.x)
-	printStr(", y = ")
-	printNbr(points.y)
-	z01.PrintRune('\n')
+	str := "x := %, y := % "
+	args := []int{points.x, points.y}
+	ind := 0
+	for _, r := range str {
+		if r == '%' {
+			n := args[ind]
+			if n == '0' {
+				z01.PrintRune('0')
+				return
+			}
+			if n < 0 {
+				z01.PrintRune('-')
+				n = -n
+			}
+			var digits [10000]rune
+			idx := 0
+			for n > 0 {
+				runeInt := '0'
+				for i := 0; i < n%10; i++ {
+					runeInt++
+				}
+				digits[idx] = runeInt
+				idx++
+				n /= 10
+			}
+			for i := idx - 1; i >= 0; i-- {
+				z01.PrintRune(digits[i])
+			}
+			ind++
+		} else {
+			z01.PrintRune(r)
+		}
+	}
 }
