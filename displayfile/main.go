@@ -17,6 +17,6 @@ func main() {
 			fmt.Println("Error occurs:", err)
 			return
 		}
-		fmt.Println(string(data))
+		fmt.Print(string(data))
 	}
 }
