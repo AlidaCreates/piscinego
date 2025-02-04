@@ -18,7 +18,7 @@ func main() {
 	points := &point{}
 
 	setPoint(points)
-	str := "x := %, y := % "
+	str := "x = %, y = %\n "
 	args := []int{points.x, points.y}
 	ind := 0
 	for _, r := range str {
