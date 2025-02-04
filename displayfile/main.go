@@ -12,9 +12,9 @@ func main() {
 	} else if num >= 2 {
 		fmt.Println("Too many arguments")
 	} else {
-		data,err := os.ReadFile(os.Args[1])
+		data, err := os.ReadFile(os.Args[1])
 		if err != nil {
-			fmt.Printf("Error occurs: %s",err)
+			fmt.Println("Error occurs:", err)
 			return
 		}
 		fmt.Println(string(data))
