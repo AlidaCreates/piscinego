@@ -1,9 +1,8 @@
 package main
 
 import (
-	"io"
 	"os"
-
+	"io"
 	"github.com/01-edu/z01"
 )
 
@@ -23,7 +22,8 @@ func main() {
 			if err != nil {
 				// Print an error if the file can't be opened
 				printFileError(filename, err)
-				continue
+				// Exit with status 1 if an error occurs
+				os.Exit(1)
 			}
 			// Copy the file contents to standard output
 			_, err = io.Copy(os.Stdout, file)
