@@ -1,7 +1,6 @@
 package main
 
 import (
-	"io"
 	"os"
 
 	"github.com/01-edu/z01"
@@ -10,40 +9,30 @@ import (
 func main() {
 	// Check if arguments are provided
 	if len(os.Args) == 1 {
-		// No arguments, read from standard input
-		_, err := io.Copy(os.Stdout, os.Stdin)
-		if err != nil {
-			printError(err)
-		}
+		stdin()
+		return
 	} else {
 		// Loop through each argument (file) provided
 		for _, filename := range os.Args[1:] {
 			// Open the file
-			file, err := os.Open(filename)
+			file, err := os.ReadFile(filename)
 			if err != nil {
-				// Print an error if the file can't be opened
-				printFileError(filename, err)
-				// Exit with status 1 if an error occurs
+				for _, ch := range "ERROR : open " + filename + ": no such file or directory\n" {
+					z01.PrintRune(ch)
+				}
 				os.Exit(1)
 			}
-			// Copy the file contents to standard output
-			_, err = io.Copy(os.Stdout, file)
-			if err != nil {
-				printError(err)
+			for _, ch := range string(file) {
+				z01.PrintRune(ch)
 			}
-			// Close the file
-			file.Close()
 		}
 	}
 }
 
 // printFileError is a helper function to print file open errors
-func printFileError(filename string, err error) {
-
-	ErrorMessage := "ERROR : open " + filename + ":" + err.Error()
-
-	for _, ch := range ErrorMessage {
-		z01.PrintRune(ch)
+func stdin() {
+	data, _ := os.ReadFile("/dev/stdin")
+	for _, r := range string(data) {
+		z01.PrintRune(r)
 	}
-	z01.PrintRune('\n')
 }
