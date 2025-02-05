@@ -37,41 +37,13 @@ func main() {
 	}
 }
 
-// printError is a helper function to print error messages
-func printError(err error) {
-	for _, ch := range err.Error() {
-		z01.PrintRune(ch)
-	}
-	z01.PrintRune('\n')
-}
-
 // printFileError is a helper function to print file open errors
 func printFileError(filename string, err error) {
-	// Print the error message
-	z01.PrintRune('E')
-	z01.PrintRune('R')
-	z01.PrintRune('R')
-	z01.PrintRune('O')
-	z01.PrintRune('R')
-	z01.PrintRune(':')
-	z01.PrintRune(' ')
-	z01.PrintRune('o')
-	z01.PrintRune('p')
-	z01.PrintRune('e')
-	z01.PrintRune('n')
-	z01.PrintRune(' ')
 
-	// Print the filename
-	for _, ch := range filename {
+	ErrorMessage := "ERROR : open " + filename + ":" + err.Error()
+
+	for _, ch := range ErrorMessage {
 		z01.PrintRune(ch)
 	}
-
-	// Print the error
-	z01.PrintRune(':')
-	z01.PrintRune(' ')
-	for _, ch := range err.Error() {
-		z01.PrintRune(ch)
-	}
-
 	z01.PrintRune('\n')
 }
