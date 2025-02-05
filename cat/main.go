@@ -12,12 +12,11 @@ func main() {
 		stdin()
 		return
 	} else {
-		// Loop through each argument (file) provided
 		for _, filename := range os.Args[1:] {
 			// Open the file
 			file, err := os.ReadFile(filename)
 			if err != nil {
-				for _, ch := range "ERROR: open" + filename + ": no such file or directory\n" {
+				for _, ch := range "ERROR: open " + filename + ": no such file or directory\n" {
 					z01.PrintRune(ch)
 				}
 				os.Exit(1)
