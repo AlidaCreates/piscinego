@@ -1,10 +1,11 @@
 package mypackage
 
 func CountIf(f func(string) bool, tab []string) int {
-	for i, ch := range tab {
+	count := 0
+	for _, ch := range tab {
 		if f(ch) {
-			return i + 1
+			count++
 		}
 	}
-	return 0
+	return count
 }
