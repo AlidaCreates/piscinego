@@ -6,6 +6,7 @@ const (
 	mostNegative = -(mostPositive + 1)
 	mostPositive = 1<<63 - 1
 )
+
 func main() {
 	args := os.Args[1:]
 	if len(args) != 3 {
@@ -60,6 +61,7 @@ func main() {
 	printNbr(result)
 	printer("\n")
 }
+
 func isValid(x rune) bool {
 	if x >= 48 && x <= 57 {
 		return true
@@ -78,6 +80,7 @@ func isValid(x rune) bool {
 	}
 	return false
 }
+
 func atoi(s string) int {
 	neg := 1
 	if s[0] == '-' {
@@ -99,6 +102,7 @@ func atoi(s string) int {
 	result += int(s[0]) - '0'
 	return result * neg
 }
+
 func printNbr(n int) {
 	reversedNumber := []int{}
 	if n == -9223372036854775808 {
@@ -123,9 +127,11 @@ func printNbr(n int) {
 		printer(string(rune(48 + reversedNumber[len(reversedNumber)-i-1])))
 	}
 }
+
 func printer(s string) {
 	os.WriteFile("/dev/stdout", []byte(s), 100644)
 }
+
 func multiplyExact(a, b int) (int, bool) {
 	result := a * b
 	if a == 0 || b == 0 || a == 1 || b == 1 {
