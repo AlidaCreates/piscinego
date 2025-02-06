@@ -6,10 +6,8 @@ import (
 )
 
 func main() {
-	tab1 := []string{"Hello", "how", "are", "you"}
-	tab2 := []string{"This", "1", "is", "4", "you"}
-	answer1 := mypackage.CountIf(mypackage.IsNumeric, tab1)
-	answer2 := mypackage.CountIf(mypackage.IsNumeric, tab2)
-	fmt.Println(answer1)
-	fmt.Println(answer2)
+	result := []string{"a", "A", "1", "b", "B", "2", "c", "C", "3"}
+	mypackage.SortWordArr(result)
+
+	fmt.Println(result)
 }
