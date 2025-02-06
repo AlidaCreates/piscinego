@@ -8,7 +8,9 @@ import (
 )
 
 func main() {
-	a := []int{1, 2, 3, 4, 5, 6}
-	fmt.Println(mypackage.Map(mypackage.IsPrime, a))
+	a1 := []string{"Hello", "how", "are", "you"}
+	a2 := []string{"This", "is", "4", "you"}
+	fmt.Println(mypackage.Any(mypackage.IsNumeric, a1))
+	fmt.Println(mypackage.Any(mypackage.IsNumeric, a2))
 	z01.PrintRune('\n')
 }
