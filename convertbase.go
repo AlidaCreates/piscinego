@@ -63,7 +63,7 @@ func atoiBase(s string, base string) int {
 	return result
 }
 
-func pow(a, b int) {
+func pow(a, b int) int {
 	result := 1
 	for i := 0; i < b; i++ {
 		result *= a
