@@ -1,4 +1,4 @@
-package piscine
+package mypackage
 
 func ConvertBase(nbr, baseFrom, baseTo string) string {
 	nbrDeci := AtoiBase(nbr, baseFrom)
