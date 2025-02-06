@@ -1,6 +1,7 @@
 package main
 
 import (
+	"fmt"
 	"mypackage"
 
 	"github.com/01-edu/z01"
@@ -8,6 +9,6 @@ import (
 
 func main() {
 	a := []int{1, 2, 3, 4, 5, 6}
-	mypackage.ForEach(mypackage.PrintNbr, a)
+	fmt.Println(mypackage.Map(mypackage.IsPrime, a))
 	z01.PrintRune('\n')
 }
