@@ -1,7 +1,7 @@
 package mypackage
 
 func Any(f func(string) bool, a []string) bool {
-	for _ , ch := range a {
+	for _, ch := range a {
 		if f(ch) {
 			return true
 		}
