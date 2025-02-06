@@ -4,6 +4,7 @@ func ConvertBase(nbr, baseFrom, baseTo string) string {
 	dec := atoiBase(nbr, baseFrom)
 	return nbrBase(dec, baseTo)
 }
+
 func nbrBase(nbr int, base string) string {
 	if len(base) < 2 {
 		return ""
@@ -33,6 +34,7 @@ func nbrBase(nbr int, base string) string {
 	}
 	return result
 }
+
 func atoiBase(s string, base string) int {
 	if len(base) < 2 {
 		return 0
