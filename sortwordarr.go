@@ -10,7 +10,7 @@ func SortWordArr(a []string) []string {
 			if a[j] > a[j+1] {
 				a[j], a[j+1] = a[j+1], a[j]
 			}
-		} 
+		}
 	}
 	return a
 }
