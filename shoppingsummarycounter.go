@@ -1,20 +1,18 @@
 package mypackage
 
 func ShoppingSummaryCounter(str string) map[string]int {
-	var result []string
-	sep := " "
-	sepLen := len(sep)
-	start := 0
-
-	for i := 0; i <= len(str)-sepLen; i++ {
-		if str[i:i+sepLen] == sep {
-			result = append(result, str[start:i])
-			start = i + sepLen
+	strslice := []string{}
+	var index int
+	for i, char := range str {
+		if char == ' ' {
+			strslice = append(strslice, str[index:i])
+			index = i + 1
 		}
 	}
-	shoplist := make(map[string]int)
-	for _, ch := range result {
-		shoplist[ch]++
+	strslice = append(strslice, str[index:])
+	counts := make(map[string]int)
+	for _, num := range strslice {
+		counts[num]++
 	}
-	return shoplist
+	return counts
 }
