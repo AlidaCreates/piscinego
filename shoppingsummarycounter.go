@@ -6,7 +6,7 @@ func ShoppingSummaryCounter(str string) map[string]int {
 	sepLen := len(sep)
 	start := 0
 
-	for i := 0; i <= len(str) - sepLen; i++ {
+	for i := 0; i <= len(str)-sepLen; i++ {
 		if str[i:i+sepLen] == sep {
 			result = append(result, str[start:i])
 			start = i + sepLen
