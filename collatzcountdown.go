@@ -15,4 +15,3 @@ func CollatzCountdown(start int) int {
 	}
 	return count
 }
-cd ..const
