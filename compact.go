@@ -11,4 +11,3 @@ func Compact(ptr *[]string) int {
 	*ptr = gjfdlk
 	return len(gjfdlk)
 }
- 
