@@ -1,4 +1,4 @@
-package piscine
+package mypackage
 
 import "fmt"
 
