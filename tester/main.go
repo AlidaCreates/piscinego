@@ -1,13 +1,15 @@
 package main
 
 import (
-	"fmt"
 	"mypackage"
+	"github.com/01-edu/z01"
 )
 
 func main() {
-	result := []string{"a", "A", "1", "b", "B", "2", "c", "C", "3"}
-	mypackage.SortWordArr(result)
+	result := mypackage.Rot14("Hello! How are You?")
 
-	fmt.Println(result)
+	for _, r := range result {
+		z01.PrintRune(r)
+	}
+	z01.PrintRune('\n')
 }
