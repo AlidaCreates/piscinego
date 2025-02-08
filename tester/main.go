@@ -7,6 +7,8 @@ import (
 )
 
 func main() {
-	steps := mypackage.CollatzCountdown(12)
-	fmt.Println(steps)
+	summary := "Burger Water Carrot Coffee Water Water Chips Carrot Carrot Burger Carrot Water"
+	for index, element := range mypackage.ShoppingSummaryCounter(summary) {
+		fmt.Println(index, "=>", element)
+	}
 }
