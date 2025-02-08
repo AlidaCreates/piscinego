@@ -7,6 +7,5 @@ import (
 )
 
 func main() {
-	slice := []string{"Pineapple", "Honey", "Mushroom", "Tea", "Pepper", "Milk"}
-	fmt.Println(mypackage.ShoppingListSort(slice))
+	fmt.Println(mypackage.ReverseMenuIndex([]string{"desserts", "mains", "drinks", "starters"}))
 }
