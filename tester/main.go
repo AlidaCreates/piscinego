@@ -6,7 +6,8 @@ import (
 )
 
 func main() {
-	a := []int{1, 2, 3, 1, 2, 3, 4}
-	unmatch := mypackage.Unmatch(a)
-	fmt.Println(unmatch)
+	fmt.Println(mypackage.FoodDeliveryTime("burger"))
+	fmt.Println(mypackage.FoodDeliveryTime("chips"))
+	fmt.Println(mypackage.FoodDeliveryTime("nuggets"))
+	fmt.Println(mypackage.FoodDeliveryTime("burger") + mypackage.FoodDeliveryTime("chips") + mypackage.FoodDeliveryTime("nuggets"))
 }
