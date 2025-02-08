@@ -12,6 +12,12 @@ func PrintNbrBase(nbr int, base string) {
 		z01.PrintRune(rune(base[0]))
 		return
 	}
+	
+	if nbr == -9223372036854775808 {
+		z01.PrintRune('-')
+		z01.PrintRune(rune(base[2]))  // Print the first digit for this special case
+		nbr = 9223372036854775807      // Use the maximum positive value to print the rest
+	}
 
 	if nbr < 0 {
 		z01.PrintRune('-')
