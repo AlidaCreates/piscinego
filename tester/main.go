@@ -1,13 +1,20 @@
 package main
 
 import (
-	"fmt"
+	"github.com/01-edu/z01"
 	"mypackage"
 )
 
 func main() {
-	fmt.Println(mypackage.FoodDeliveryTime("burger"))
-	fmt.Println(mypackage.FoodDeliveryTime("chips"))
-	fmt.Println(mypackage.FoodDeliveryTime("nuggets"))
-	fmt.Println(mypackage.FoodDeliveryTime("burger") + mypackage.FoodDeliveryTime("chips") + mypackage.FoodDeliveryTime("nuggets"))
+	mypackage.PrintNbrBase(125, "0123456789")
+	z01.PrintRune('\n')
+	mypackage.PrintNbrBase(-125, "01")
+	z01.PrintRune('\n')
+	mypackage.PrintNbrBase(125, "0123456789ABCDEF")
+	z01.PrintRune('\n')
+	mypackage.PrintNbrBase(-125, "choumi")
+	z01.PrintRune('\n')
+	mypackage.PrintNbrBase(125, "aa")
+	z01.PrintRune('\n')
+	
 }
