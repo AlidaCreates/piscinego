@@ -3,62 +3,48 @@ package mypackage
 import "github.com/01-edu/z01"
 
 func PrintNbrBase(nbr int, base string) {
-	if !isValidBase(base) {
-		printStr("NV")
-		return
-	}
-
-	if nbr == 0 {
-		z01.PrintRune(rune(base[0]))
-		return
-	}
-
-	if nbr == -9223372036854775808 {
-		z01.PrintRune('-')
-		z01.PrintRune(rune(base[2]))
-		nbr = 9223372036854775807
-	}
-
-	if nbr < 0 {
-		z01.PrintRune('-')
-	}
-
-	num := nbr
-	if nbr < 0 {
-		num = -num
-	}
-
-	var result []rune
-	baseLen := len(base)
-
-	for num > 0 {
-		result = append([]rune{rune(base[num%baseLen])}, result...)
-		num /= baseLen
-	}
-
-	for _, r := range result {
-		z01.PrintRune(r)
-	}
-}
-
-func isValidBase(base string) bool {
-	if len(base) < 2 {
-		return false
-	}
-
-	seen := make(map[rune]bool)
-	for _, r := range base {
-		if r == '+' || r == '-' || seen[r] {
-			return false
+	size := len(base)
+	runes := []rune(base)
+	isvalid := true
+	if size < 2 {
+		isvalid = false
+	} else {
+		for i := 0; i < size; i++ {
+			if runes[i] == '-' || runes[i] == '+' {
+				isvalid = false
+				break
+			}
+			for j := i + 1; j < size; j++ {
+				if runes[i] == runes[j] {
+					isvalid = false
+					i = size
+					break
+				}
+			}
 		}
-		seen[r] = true
 	}
-
-	return true
+	if !isvalid {
+		z01.PrintRune('N')
+		z01.PrintRune('V')
+	} else {
+		if nbr == 0 {
+			z01.PrintRune(runes[0])
+		} else {
+			if nbr < 0 {
+				z01.PrintRune('-')
+			}
+			PrintSym(nbr, runes, size)
+		}
+	}
 }
 
-func printStr(s string) {
-	for _, r := range s {
-		z01.PrintRune(r)
+func PrintSym(n int, runes []rune, size int) {
+	if n/size != 0 {
+		PrintSym(n/size, runes, size)
 	}
+	index := n % size
+	if index < 0 {
+		index = -index
+	}
+	z01.PrintRune(runes[index])
 }
