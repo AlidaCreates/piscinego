@@ -1,55 +1,36 @@
 package mypackage
 
-import (
-	"github.com/01-edu/z01"
-)
-
-func LoafOfBread(str string) {
-	// If the string length is less than 5, print "Invalid Output\n"
+func LoafOfBread(str string) string {
+	if str == "" {
+		return "\n"
+	}
 	if len(str) < 5 {
-		z01.PrintRune('I')
-		z01.PrintRune('n')
-		z01.PrintRune('v')
-		z01.PrintRune('a')
-		z01.PrintRune('l')
-		z01.PrintRune('i')
-		z01.PrintRune('d')
-		z01.PrintRune(' ')
-		z01.PrintRune('O')
-		z01.PrintRune('u')
-		z01.PrintRune('t')
-		z01.PrintRune('p')
-		z01.PrintRune('u')
-		z01.PrintRune('t')
-		z01.PrintRune('\n')
-		return
+		return "Invalid Output\n"
 	}
 
-	i := 0
-	for i < len(str) {
-		// Skip spaces
-		if str[i] == ' ' {
-			i++
+	var result []rune
+	count := 0
+	skipNext := false
+
+	for _, char := range str {
+		if char == ' ' || skipNext {
+			skipNext = false
 			continue
 		}
 
-		// Print the next 5 characters if available
-		if i+5 <= len(str) {
-			for j := 0; j < 5; j++ {
-				z01.PrintRune(rune(str[i+j]))
-			}
-			i += 5
-		} else {
-			// Break if less than 5 characters are remaining
-			break
-		}
+		result = append(result, char)
+		count++
 
-		// Skip the next character after printing 5 characters
-		if i < len(str) {
-			i++
+		if count == 5 {
+			result = append(result, ' ')
+			count = 0
+			skipNext = true
 		}
 	}
 
-	// Print a newline at the end of output
-	z01.PrintRune('\n')
+	if len(result) > 0 && result[len(result)-1] == ' ' {
+		result = result[:len(result)-1]
+	}
+
+	return string(result) + "\n"
 }
