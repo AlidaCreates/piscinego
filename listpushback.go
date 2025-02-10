@@ -14,7 +14,7 @@ func ListPushBack(l *List, data interface{}) {
 	newNode := NodeL{Data: data}
 	if l.Head != nil {
 		l.Tail.Next = &newNode
-		l.Tail = &newNode
+		l.Tail = l.Tail.Next
 	} else {
 		l.Head = &newNode
 		l.Tail = &newNode
