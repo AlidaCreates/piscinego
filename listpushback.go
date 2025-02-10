@@ -11,7 +11,7 @@ type List struct {
 }
 
 func ListPushBack(l *List, data interface{}) {
-	newNode := NodeL{Data:data}
+	newNode := NodeL{Data: data}
 	if l.Head != nil {
 		l.Tail.Next = &newNode
 		l.Tail = &newNode
