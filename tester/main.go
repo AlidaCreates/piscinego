@@ -10,13 +10,9 @@ func main() {
 	link := &mypackage.List{}
 
 	mypackage.ListPushFront(link, "Hello")
+	mypackage.ListPushFront(link, "2")
+	mypackage.ListPushFront(link, "you")
 	mypackage.ListPushFront(link, "man")
-	mypackage.ListPushFront(link, "how are you")
 
-	it := link.Head
-	for it != nil {
-		fmt.Print(it.Data, " ")
-		it = it.Next
-	}
-	fmt.Println()
+	fmt.Println(mypackage.ListSize(link))
 }
