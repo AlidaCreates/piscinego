@@ -9,12 +9,14 @@ import (
 func main() {
 	link := &mypackage.List{}
 
-	mypackage.ListPushBack(link, "Hello")
-	mypackage.ListPushBack(link, "man")
-	mypackage.ListPushBack(link, "how are you")
+	mypackage.ListPushFront(link, "Hello")
+	mypackage.ListPushFront(link, "man")
+	mypackage.ListPushFront(link, "how are you")
 
-	for link.Head != nil {
-		fmt.Println(link.Head.Data)
-		link.Head = link.Head.Next
+	it := link.Head
+	for it != nil {
+		fmt.Print(it.Data, " ")
+		it = it.Next
 	}
+	fmt.Println()
 }
