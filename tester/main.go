@@ -7,7 +7,14 @@ import (
 )
 
 func main() {
-	fmt.Println(mypackage.RockAndRoll(4))
-	fmt.Println(mypackage.RockAndRoll(9))
-	fmt.Println(mypackage.RockAndRoll(6))
+	link := &mypackage.List{}
+
+	mypackage.ListPushBack(link, "Hello")
+	mypackage.ListPushBack(link, "man")
+	mypackage.ListPushBack(link, "how are you")
+
+	for link.Head != nil {
+		fmt.Println(link.Head.Data)
+		link.Head = link.Head.Next
+	}
 }
