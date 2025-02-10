@@ -1,8 +1,8 @@
 echo "Building all quad programs..."
-go build -o quadA quads/quadA.go
-go build -o quadB quads/quadB.go
-go build -o quadC quads/quadC.go
-go build -o quadD quads/quadD.go
-go build -o quadE quads/quadE.go
+go build -o quadA quadA.go
+go build -o quadB quadB.go
+go build -o quadC quadC.go
+go build -o quadD quadD.go
+go build -o quadE quadE.go
 
 echo "Build completed!"
