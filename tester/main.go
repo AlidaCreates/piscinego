@@ -8,11 +8,12 @@ import (
 
 func main() {
 	link := &mypackage.List{}
+	link2 := &mypackage.List{}
 
-	mypackage.ListPushFront(link, "Hello")
-	mypackage.ListPushFront(link, "2")
-	mypackage.ListPushFront(link, "you")
-	mypackage.ListPushFront(link, "man")
+	mypackage.ListPushBack(link, "three")
+	mypackage.ListPushBack(link, 3)
+	mypackage.ListPushBack(link, "1")
 
-	fmt.Println(mypackage.ListSize(link))
+	fmt.Println(mypackage.ListLast(link))
+	fmt.Println(mypackage.ListLast(link2))
 }
