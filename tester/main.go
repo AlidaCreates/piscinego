@@ -3,10 +3,12 @@ package main
 import (
 	"fmt"
 	"mypackage"
-	//"github.com/01-edu/z01"
 )
-type List = mypackage.List
-type Node = mypackage.NodeL
+
+type (
+	List = mypackage.List
+	Node = mypackage.NodeL
+)
 
 func PrintList(l *List) {
 	link := l.Head
