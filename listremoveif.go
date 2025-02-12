@@ -7,10 +7,9 @@ func ListRemoveIf(l *List, data_ref interface{}) {
 		if cr.Data == data_ref {
 			if prev != nil {
 				prev.Next = cr.Next
-				return
+				cr = prev
 			} else {
 				l.Head = cr.Next
-				return
 			}
 		}
 		prev = cr
