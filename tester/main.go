@@ -29,13 +29,16 @@ func listPushBack(l *mypackage.NodeI, data int) *mypackage.NodeI {
 }
 
 func main() {
+
 	var link *mypackage.NodeI
 
-	link = listPushBack(link, 5)
-	link = listPushBack(link, 4)
-	link = listPushBack(link, 3)
-	link = listPushBack(link, 2)
 	link = listPushBack(link, 1)
+	link = listPushBack(link, 4)
+	link = listPushBack(link, 9)
 
-	PrintList(mypackage.ListSort(link))
+	PrintList(link)
+
+	link = mypackage.SortListInsert(link, -1)
+	link = mypackage.SortListInsert(link, 88)
+	PrintList(link)
 }
