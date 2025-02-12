@@ -5,43 +5,43 @@ import (
 	"mypackage"
 )
 
-func PrintElem(node *mypackage.NodeL) {
-	fmt.Println(node.Data)
-}
-
-func StringToInt(node *mypackage.NodeL) {
-	node.Data = 2
-}
-
 func PrintList(l *mypackage.List) {
 	it := l.Head
 	for it != nil {
-		fmt.Print(it.Data, "->")
+		fmt.Print(it.Data, " -> ")
 		it = it.Next
 	}
-	fmt.Print("nil", "\n")
+
+	fmt.Print(nil, "\n")
 }
 
 func main() {
 	link := &mypackage.List{}
+	link2 := &mypackage.List{}
 
-	mypackage.ListPushBack(link, 1)
-	mypackage.ListPushBack(link, "hello")
-	mypackage.ListPushBack(link, 3)
-	mypackage.ListPushBack(link, "there")
-	mypackage.ListPushBack(link, 23)
-	mypackage.ListPushBack(link, "!")
-	mypackage.ListPushBack(link, 54)
-
-	PrintList(link)
-
-	fmt.Println("--------function applied--------")
-	mypackage.ListForEachIf(link, PrintElem, mypackage.IsPositiveNode)
-
-	mypackage.ListForEachIf(link, StringToInt, mypackage.IsAlNode)
-
-	fmt.Println("--------function applied--------")
-	PrintList(link)
-
+	fmt.Println("----normal state----")
+	mypackage.ListPushBack(link2, 1)
+	PrintList(link2)
+	mypackage.ListRemoveIf(link2, 1)
+	fmt.Println("------answer-----")
+	PrintList(link2)
 	fmt.Println()
+
+	fmt.Println("----normal state----")
+	mypackage.ListPushBack(link, 1)
+	mypackage.ListPushBack(link, "Hello")
+	mypackage.ListPushBack(link, 1)
+	mypackage.ListPushBack(link, "There")
+	mypackage.ListPushBack(link, 1)
+	mypackage.ListPushBack(link, 1)
+	mypackage.ListPushBack(link, "How")
+	mypackage.ListPushBack(link, 1)
+	mypackage.ListPushBack(link, "are")
+	mypackage.ListPushBack(link, "you")
+	mypackage.ListPushBack(link, 1)
+	PrintList(link)
+
+	mypackage.ListRemoveIf(link, 1)
+	fmt.Println("------answer-----")
+	PrintList(link)
 }
