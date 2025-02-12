@@ -5,35 +5,37 @@ import (
 	"mypackage"
 )
 
-func PrintList(l *mypackage.List) {
-	it := l.Head
+func PrintList(l *mypackage.NodeI) {
+	it := l
 	for it != nil {
 		fmt.Print(it.Data, " -> ")
 		it = it.Next
 	}
-
 	fmt.Print(nil, "\n")
 }
 
+func listPushBack(l *mypackage.NodeI, data int) *mypackage.NodeI {
+	n := &mypackage.NodeI{Data: data}
+
+	if l == nil {
+		return n
+	}
+	iterator := l
+	for iterator.Next != nil {
+		iterator = iterator.Next
+	}
+	iterator.Next = n
+	return l
+}
+
 func main() {
-	link := &mypackage.List{}
-	link2 := &mypackage.List{}
+	var link *mypackage.NodeI
 
-	mypackage.ListPushBack(link, "a")
-	mypackage.ListPushBack(link, "b")
-	mypackage.ListPushBack(link, "c")
-	mypackage.ListPushBack(link, "d")
-	fmt.Println("-----first List------")
-	PrintList(link)
+	link = listPushBack(link, 5)
+	link = listPushBack(link, 4)
+	link = listPushBack(link, 3)
+	link = listPushBack(link, 2)
+	link = listPushBack(link, 1)
 
-	mypackage.ListPushBack(link2, "e")
-	mypackage.ListPushBack(link2, "f")
-	mypackage.ListPushBack(link2, "g")
-	mypackage.ListPushBack(link2, "h")
-	fmt.Println("-----second List------")
-	PrintList(link2)
-
-	fmt.Println("-----Merged List-----")
-	mypackage.ListMerge(link, link2)
-	PrintList(link)
+	PrintList(mypackage.ListSort(link))
 }
