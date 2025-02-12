@@ -2,6 +2,7 @@ package main
 
 import (
 	"fmt"
+
 	"mypackage"
 )
 
@@ -19,29 +20,21 @@ func main() {
 	link := &mypackage.List{}
 	link2 := &mypackage.List{}
 
-	fmt.Println("----normal state----")
-	mypackage.ListPushBack(link2, 1)
-	PrintList(link2)
-	mypackage.ListRemoveIf(link2, 1)
-	fmt.Println("------answer-----")
-	PrintList(link2)
-	fmt.Println()
-
-	fmt.Println("----normal state----")
-	mypackage.ListPushBack(link, 1)
-	mypackage.ListPushBack(link, "Hello")
-	mypackage.ListPushBack(link, 1)
-	mypackage.ListPushBack(link, "There")
-	mypackage.ListPushBack(link, 1)
-	mypackage.ListPushBack(link, 1)
-	mypackage.ListPushBack(link, "How")
-	mypackage.ListPushBack(link, 1)
-	mypackage.ListPushBack(link, "are")
-	mypackage.ListPushBack(link, "you")
-	mypackage.ListPushBack(link, 1)
+	mypackage.ListPushBack(link, "a")
+	mypackage.ListPushBack(link, "b")
+	mypackage.ListPushBack(link, "c")
+	mypackage.ListPushBack(link, "d")
+	fmt.Println("-----first List------")
 	PrintList(link)
 
-	mypackage.ListRemoveIf(link, 1)
-	fmt.Println("------answer-----")
+	mypackage.ListPushBack(link2, "e")
+	mypackage.ListPushBack(link2, "f")
+	mypackage.ListPushBack(link2, "g")
+	mypackage.ListPushBack(link2, "h")
+	fmt.Println("-----second List------")
+	PrintList(link2)
+
+	fmt.Println("-----Merged List-----")
+	mypackage.ListMerge(link, link2)
 	PrintList(link)
 }
