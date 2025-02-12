@@ -1,0 +1,16 @@
+package mypackage
+
+func CompStr(a, b interface{}) bool {
+	return a == b
+}
+
+func ListFind(l *List, ref interface{}, comp func(a, b interface{}) bool) *interface{} {
+	cr := l.Head
+	for cr != nil {
+		if comp(cr.Data, ref) {
+			return &cr.Data
+		}
+		cr = cr.Next
+	}
+	return nil
+}
