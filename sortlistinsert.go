@@ -7,7 +7,7 @@ func SortListInsert(l *NodeI, data_ref int) *NodeI {
 		return newNode
 	}
 	node := l
-	for node != nil && node.Data < data_ref  {
+	for node != nil && node.Data < data_ref {
 		node = node.Next
 	}
 	newNode.Next = node.Next

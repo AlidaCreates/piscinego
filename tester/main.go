@@ -29,7 +29,6 @@ func listPushBack(l *mypackage.NodeI, data int) *mypackage.NodeI {
 }
 
 func main() {
-
 	var link *mypackage.NodeI
 
 	link = listPushBack(link, 1)
