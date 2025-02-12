@@ -8,20 +8,16 @@ import (
 func main() {
 	link := &mypackage.List{}
 
-	mypackage.ListPushBack(link, 1)
-	mypackage.ListPushBack(link, 2)
-	mypackage.ListPushBack(link, 3)
-	mypackage.ListPushBack(link, 4)
+	mypackage.ListPushBack(link, "1")
+	mypackage.ListPushBack(link, "2")
+	mypackage.ListPushBack(link, "3")
+	mypackage.ListPushBack(link, "5")
 
-	mypackage.ListReverse(link)
+	mypackage.ListForEach(link, mypackage.Add2_node)
 
 	it := link.Head
-
 	for it != nil {
 		fmt.Println(it.Data)
 		it = it.Next
 	}
-
-	fmt.Println("Tail", link.Tail)
-	fmt.Println("Head", link.Head)
 }
