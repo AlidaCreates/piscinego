@@ -11,4 +11,4 @@ func BTreeIsBinary(root *TreeNode) bool {
 		return false
 	}
 	return BTreeIsBinary(root.Left) && BTreeIsBinary(root.Right)
-	}
+}
