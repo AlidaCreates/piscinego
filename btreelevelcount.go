@@ -1,4 +1,4 @@
-package piscine
+package mypackage
 
 func BTreeLevelCount(root *TreeNode) int {
 	if root == nil {
