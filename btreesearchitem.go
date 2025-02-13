@@ -1,4 +1,4 @@
-package piscine
+package mypackage
 
 func BTreeSearchItem(root *TreeNode, elem string) *TreeNode {
 	if root == nil {
