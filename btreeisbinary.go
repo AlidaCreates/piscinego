@@ -1,4 +1,5 @@
 package mypackage
+
 func BTreeIsBinary(root *TreeNode) bool {
 	if root == nil {
 		return true
