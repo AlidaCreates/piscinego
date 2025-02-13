@@ -1,7 +1,9 @@
 package mypackage
+
 func BTreeApplyByLevel(root *TreeNode, f func(...any) (int, error)) {
 	helper([]*TreeNode{root}, f)
 }
+
 func helper(nodes []*TreeNode, f func(...any) (int, error)) {
 	if len(nodes) == 0 {
 		return
@@ -9,6 +11,7 @@ func helper(nodes []*TreeNode, f func(...any) (int, error)) {
 	nextlevel := applylevel(nodes, []*TreeNode{}, f)
 	helper(nextlevel, f)
 }
+
 func applylevel(nodes, nextlevel []*TreeNode, f func(...any) (int, error)) []*TreeNode {
 	if len(nodes) == 0 {
 		return nextlevel
