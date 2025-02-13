@@ -1,4 +1,4 @@
-package piscine
+package mypackage
 func BTreeApplyPostorder(root *TreeNode, f func(...interface{}) (int, error)) {
 	if root == nil {
 		return
